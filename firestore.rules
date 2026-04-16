@@ -1,0 +1,100 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Fields: uid, name, email, role (admin|client|candidate), createdAt
+    //
+    // Collection: hire_talent_leads
+    // Fields: companyName, industry, website, contactName, email, phone, jobTitle, status, createdAt, etc.
+    //
+    // Collection: job_seekers
+    // Fields: fullName, email, phone, jobTitle, experience, resumeUrl, status, createdAt, etc.
+    //
+    // Collection: bookings
+    // Fields: userId, service, duration, dateTime, status, createdAt
+    //
+    // Collection: services
+    // Fields: title, description, icon, active, order
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+         (request.auth.token.email == "HBarot417@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'role']) &&
+             data.role in ['admin', 'client', 'candidate'] &&
+             data.email is string &&
+             data.name is string;
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll(['companyName', 'email', 'contactName']) &&
+             data.email.size() < 255 &&
+             data.companyName.size() < 255;
+    }
+
+    function isValidJobSeeker(data) {
+      return data.keys().hasAll(['fullName', 'email']) &&
+             data.email.size() < 255;
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll(['userId', 'service', 'dateTime', 'status']) &&
+             data.userId == request.auth.uid;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isAuthenticated() && isValidUser(request.resource.data) && (isOwner(userId) || isAdmin());
+      allow update: if isAuthenticated() && isValidUser(request.resource.data) && (isAdmin() || (isOwner(userId) && request.resource.data.role == resource.data.role));
+    }
+
+    match /hire_talent_leads/{leadId} {
+      allow read: if isAdmin();
+      allow create: if isValidLead(request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+
+    match /job_seekers/{seekerId} {
+      allow read: if isAdmin();
+      allow create: if isValidJobSeeker(request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow create: if isAuthenticated() && isValidBooking(request.resource.data);
+      allow update: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid && request.resource.data.userId == resource.data.userId);
+      allow delete: if isAdmin();
+    }
+
+    match /services/{serviceId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", serif;
+  
+  --color-primary: #0a0a0a;
+  --color-secondary: #ffffff;
+  --color-accent: #c5a059;
+  --color-muted: #666666;
+  --color-border: #e0e0e0;
+  
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-primary font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-normal tracking-tight;
+  }
+}
+
+.glass {
+  @apply bg-white border-b border-border;
+}
+
+.btn-primary {
+  @apply bg-primary text-white px-6 py-3 rounded-[4px] font-bold text-xs uppercase tracking-[0.1em] transition-all hover:bg-primary/90 active:scale-95 disabled:opacity-50;
+}
+
+.btn-secondary {
+  @apply bg-white text-primary border-[1.5px] border-primary px-6 py-3 rounded-[4px] font-bold text-xs uppercase tracking-[0.1em] transition-all hover:bg-gray-50 active:scale-95 disabled:opacity-50;
+}
+
+.input-field {
+  @apply w-full px-4 py-3 rounded-[4px] border border-border focus:border-primary outline-none transition-all bg-white;
+}
+
+.tagline {
+  @apply font-serif italic text-2xl text-accent mb-4;
+}
+
+.editorial-h1 {
+  @apply font-serif text-[82px] leading-[0.95] font-normal mb-8 tracking-[-2px];
+}

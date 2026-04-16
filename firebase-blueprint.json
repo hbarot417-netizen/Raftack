@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user account information and roles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "client", "candidate"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "HireTalentLead": {
+      "title": "Hire Talent Lead",
+      "description": "Lead submission from companies looking to hire.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string" },
+        "industry": { "type": "string" },
+        "website": { "type": "string" },
+        "companySize": { "type": "string" },
+        "location": { "type": "string" },
+        "contactName": { "type": "string" },
+        "designation": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "positionsCount": { "type": "number" },
+        "employmentType": { "type": "string" },
+        "experience": { "type": "string" },
+        "salaryRange": { "type": "string" },
+        "urgency": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "contacted", "qualified", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "JobSeeker": {
+      "title": "Job Seeker",
+      "description": "Application from candidates looking for jobs.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "experience": { "type": "string" },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "resumeUrl": { "type": "string" },
+        "linkedinUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "reviewed", "interviewing", "placed", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Consultation bookings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "service": { "type": "string" },
+        "duration": { "type": "number" },
+        "dateTime": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Service": {
+      "title": "Service",
+      "description": "CMS managed services.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string" },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User profiles"
+    },
+    "/hire_talent_leads/{leadId}": {
+      "schema": "HireTalentLead",
+      "description": "Hiring leads"
+    },
+    "/job_seekers/{seekerId}": {
+      "schema": "JobSeeker",
+      "description": "Candidate applications"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Consultation bookings"
+    },
+    "/services/{serviceId}": {
+      "schema": "Service",
+      "description": "Available services"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "RafTack",
+  "description": "Premium Business Consulting, Staffing & Recruitment Services. Connecting high-performance talent with industry leaders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["Firebase", "Auth", "Firestore", "Storage", "Admin Dashboard", "Booking System"]
+}
